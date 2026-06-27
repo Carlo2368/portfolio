@@ -1,0 +1,1644 @@
+[gd_scene load_steps=101 format=3 uid="uid://bga4pr4oi3dnf"]
+
+[ext_resource type="Script" path="res://Scripts/game_logic.gd" id="1_cx7u2"]
+[ext_resource type="Texture2D" uid="uid://dioiiuc0wclcq" path="res://Assets/bob_tlo_gen2-1.png.png" id="2_hx2qo"]
+[ext_resource type="Texture2D" uid="uid://r3eyvcohpx50" path="res://Assets/bob_tlo_ostateczne-1.png.png" id="3_ilhb0"]
+[ext_resource type="Texture2D" uid="uid://bpb6jew1gqeby" path="res://Assets/drabiny-1.png.png" id="4_gdhgx"]
+[ext_resource type="Texture2D" uid="uid://dbh7tm3734qu" path="res://Assets/New Piskel(4).png" id="5_s8ars"]
+[ext_resource type="PackedScene" uid="uid://b40pih2e6jjfn" path="res://Scenes/player.tscn" id="6_aouml"]
+[ext_resource type="PackedScene" uid="uid://dnheikck4u17c" path="res://Scenes/button.tscn" id="7_bv873"]
+[ext_resource type="Texture2D" uid="uid://c4djh72itfsoc" path="res://icon.svg" id="8_uviio"]
+[ext_resource type="AudioStream" uid="uid://dgggci2gnotru" path="res://muzykaisfx/dead.mp3" id="9_blmwh"]
+[ext_resource type="Script" path="res://Scripts/ladder.gd" id="9_ywbi0"]
+[ext_resource type="Script" path="res://Scripts/door.gd" id="10_m1ft1"]
+[ext_resource type="Script" path="res://Scripts/keu_pad.gd" id="11_ggrpx"]
+[ext_resource type="Script" path="res://Scripts/camera.gd" id="12_crp8i"]
+[ext_resource type="Texture2D" uid="uid://c7nxogtto1rg" path="res://Assets/kamera_gen2.png" id="13_hg34s"]
+[ext_resource type="Script" path="res://Scripts/file.gd" id="14_2y0d8"]
+[ext_resource type="Texture2D" uid="uid://4640nectwt45" path="res://Assets/New Piskel(3).png" id="15_rkeop"]
+[ext_resource type="Script" path="res://Scripts/endbob.gd" id="16_cfo8m"]
+[ext_resource type="Script" path="res://Scripts/enemybob.gd" id="17_lmbrn"]
+[ext_resource type="Texture2D" uid="uid://bt3yiw8qd7k2m" path="res://Assets/bob_przeciwnik_podstawowy.png" id="18_ebxqv"]
+[ext_resource type="Script" path="res://Scripts/stairs.gd" id="19_bha7v"]
+[ext_resource type="Texture2D" uid="uid://cjydnpuy1dvwn" path="res://Assets/bob_przeciwnik_wykrycie.png" id="19_lwuht"]
+[ext_resource type="Script" path="res://Scripts/pinnew.gd" id="20_htd52"]
+[ext_resource type="Texture2D" uid="uid://cuh1ej0xa5jss" path="res://Assets/terminal-1.png-1.png.png" id="21_l67pl"]
+[ext_resource type="AudioStream" uid="uid://bk34a3fcjt1o8" path="res://muzykaisfx/schody.mp3" id="22_61xhw"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="22_mja5w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wogs8"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(128, 0, 64, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vabgm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wogs8")
+}],
+"loop": true,
+"name": &"wall",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sm20c"]
+size = Vector2(79, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pt2s"]
+size = Vector2(641, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3m1v"]
+size = Vector2(525, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tlbh"]
+size = Vector2(118, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qsfi"]
+size = Vector2(403, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_14rdr"]
+size = Vector2(125, 125)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0dot"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(32, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fw8jn"]
+atlas = ExtResource("4_gdhgx")
+region = Rect2(0, 0, 32, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljo5d"]
+atlas = ExtResource("4_gdhgx")
+region = Rect2(0, 62, 32, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qm14"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(192, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4u8t"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwntn"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q72p2"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1bt8"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tt400"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cuq4"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jf4eb"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ou2gu"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlrp7"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpj51"]
+atlas = ExtResource("5_s8ars")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnink"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(96, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0ssb"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(224, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ko3rf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0dot")
+}],
+"loop": true,
+"name": &"Door",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fw8jn")
+}],
+"loop": true,
+"name": &"Ladder",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljo5d")
+}],
+"loop": true,
+"name": &"Ladder2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qm14")
+}],
+"loop": true,
+"name": &"Stairs2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4u8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwntn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q72p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1bt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tt400")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cuq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jf4eb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ou2gu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlrp7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kpj51")
+}],
+"loop": true,
+"name": &"Walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnink")
+}],
+"loop": true,
+"name": &"door2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0ssb")
+}],
+"loop": true,
+"name": &"stairs",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uqey5"]
+size = Vector2(31, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnuab"]
+size = Vector2(21, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_es4jy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbjed"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(320, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i073v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbjed")
+}],
+"loop": true,
+"name": &"Pin",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cxon3"]
+size = Vector2(76, 74)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btidj"]
+atlas = ExtResource("13_hg34s")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3glpu"]
+atlas = ExtResource("13_hg34s")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jt2hq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btidj")
+}],
+"loop": true,
+"name": &"c1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3glpu")
+}],
+"loop": true,
+"name": &"c2",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lg524"]
+radius = 17.0294
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy8pg"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xydq4"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(36, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybpda"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(0, 36, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5j6k"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(36, 36, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yim1g"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(0, 72, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl76d"]
+atlas = ExtResource("15_rkeop")
+region = Rect2(36, 72, 36, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vaxv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy8pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xydq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybpda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5j6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yim1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl76d")
+}],
+"loop": true,
+"name": &"File",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_la7ia"]
+radius = 17.1172
+
+[sub_resource type="Curve2D" id="Curve2D_3t62b"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 39, 8, 0, 0, 0, 0, -211, 8, 0, 0, 0, 0, -23, 8, 0, 0, 0, 0, 39, 8)
+}
+point_count = 4
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jg03x"]
+radius = 14.0
+height = 50.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqmsx"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wawlx"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5c3u"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ufy8"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6236"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pyxx"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h1spb"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6hmc"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htfeo"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slwrg"]
+atlas = ExtResource("18_ebxqv")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jdqe7"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_784re"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0lxb"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgp3n"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ympu"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oip4s"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpixi"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttmry"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlom0"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5yc2"]
+atlas = ExtResource("19_lwuht")
+region = Rect2(0, 192, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ruxue"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqmsx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wawlx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5c3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ufy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6236")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pyxx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h1spb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6hmc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htfeo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slwrg")
+}],
+"loop": true,
+"name": &"WalkNotSee",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jdqe7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_784re")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0lxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgp3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ympu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oip4s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpixi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttmry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlom0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5yc2")
+}],
+"loop": true,
+"name": &"WalkSee",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_okrlc"]
+size = Vector2(32, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oqkma"]
+size = Vector2(52, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yi00"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(544, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7u1e6"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(416, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f44w"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(448, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_etq3t"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(480, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ymau"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(512, 0, 32, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ekgs"]
+atlas = ExtResource("3_ilhb0")
+region = Rect2(576, 0, 32, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_voq0y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yi00")
+}],
+"loop": true,
+"name": &"Chair",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7u1e6")
+}],
+"loop": true,
+"name": &"Painting1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f44w")
+}],
+"loop": true,
+"name": &"Painting2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_etq3t")
+}],
+"loop": true,
+"name": &"Painting3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ymau")
+}],
+"loop": true,
+"name": &"Painting4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ekgs")
+}],
+"loop": true,
+"name": &"Table",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="GameLogic" type="Node2D" parent="."]
+script = ExtResource("1_cx7u2")
+ButtonFunctions = [["L0", "res://Scenes/Desktop.tscn"]]
+
+[node name="Game" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Game"]
+z_index = -2
+position = Vector2(-104, -162)
+texture = ExtResource("2_hx2qo")
+
+[node name="wall" type="AnimatedSprite2D" parent="Game"]
+position = Vector2(89, -42)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Game/wall"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/wall/StaticBody2D8"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sm20c")
+
+[node name="walls" type="Node2D" parent="Game"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(-418, -42)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(-418, -162)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(-418, -282)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(210, -42)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(210, -162)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Game/walls"]
+position = Vector2(210, -282)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="Collisions" type="Node2D" parent="Game"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-95, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D"]
+position = Vector2(-9.5, 8.5)
+shape = SubResource("RectangleShape2D_1pt2s")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(297, -105)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D2"]
+position = Vector2(48.5, 3)
+shape = SubResource("RectangleShape2D_c3m1v")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-431, -263)
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D4"]
+position = Vector2(-9.5, 1)
+shape = SubResource("RectangleShape2D_1pt2s")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(225, -241)
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D5"]
+position = Vector2(-9.5, 1)
+shape = SubResource("RectangleShape2D_1pt2s")
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-95, -342)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D6"]
+position = Vector2(-9.5, 1)
+shape = SubResource("RectangleShape2D_1pt2s")
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-260, -105)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D7"]
+position = Vector2(48.5, 3)
+shape = SubResource("RectangleShape2D_c3m1v")
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-724, -226)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D9"]
+position = Vector2(48.5, 3)
+shape = SubResource("RectangleShape2D_c3m1v")
+
+[node name="StaticBody2D10" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-273, -223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D10"]
+position = Vector2(-49, 1)
+shape = SubResource("RectangleShape2D_5tlbh")
+
+[node name="StaticBody2D11" type="StaticBody2D" parent="Game/Collisions"]
+position = Vector2(-123, -223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Collisions/StaticBody2D11"]
+position = Vector2(93.5, 1)
+shape = SubResource("RectangleShape2D_2qsfi")
+
+[node name="Player" parent="Game" instance=ExtResource("6_aouml")]
+position = Vector2(0, -32)
+collision_layer = 7
+collision_mask = 7
+level = 1
+
+[node name="Button" parent="Game/Player" instance=ExtResource("7_bv873")]
+visible = false
+z_index = 1
+position = Vector2(149, -79)
+scale = Vector2(0.175, 0.175)
+signal_name = ["L0", "U3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Player/Button"]
+shape = SubResource("RectangleShape2D_14rdr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Game/Player/Button"]
+texture = ExtResource("8_uviio")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Game/Player"]
+position = Vector2(0, 5.5)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Walk"
+autoplay = "Walk"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Game/Player"]
+stream = ExtResource("9_blmwh")
+bus = &"SFX"
+
+[node name="Ladder" type="Area2D" parent="Game"]
+position = Vector2(52, -144)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("9_ywbi0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Ladder"]
+position = Vector2(15.5, 102)
+shape = SubResource("RectangleShape2D_uqey5")
+
+[node name="stairs" type="AnimatedSprite2D" parent="Game/Ladder"]
+z_index = -1
+position = Vector2(15, 49)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder"
+autoplay = "Ladder"
+flip_h = true
+
+[node name="stairs2" type="AnimatedSprite2D" parent="Game/Ladder"]
+z_index = -1
+position = Vector2(15, 111)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder2"
+autoplay = "Ladder2"
+flip_h = true
+
+[node name="door" type="StaticBody2D" parent="Game" node_paths=PackedStringArray("door_33", "door_22")]
+position = Vector2(138, -293)
+script = ExtResource("10_m1ft1")
+doorunlockname = "9393"
+door_33 = NodePath("Door3")
+door_22 = NodePath("Door2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/door"]
+position = Vector2(-16.5, 2)
+shape = SubResource("RectangleShape2D_qnuab")
+
+[node name="Door3" type="AnimatedSprite2D" parent="Game/door"]
+z_index = 1
+position = Vector2(-33, 11)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Door"
+autoplay = "Door"
+
+[node name="Door2" type="AnimatedSprite2D" parent="Game/door"]
+z_index = 1
+position = Vector2(-1, 11)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Door"
+autoplay = "Door"
+frame_progress = 0.564606
+flip_h = true
+
+[node name="KeuPad" type="Area2D" parent="Game" node_paths=PackedStringArray("keypadart")]
+position = Vector2(89, -283)
+script = ExtResource("11_ggrpx")
+keypadart = NodePath("../../Camera2D/PIN")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/KeuPad"]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_es4jy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/KeuPad"]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_i073v")
+animation = &"Pin"
+
+[node name="Camera" type="Node2D" parent="Game" node_paths=PackedStringArray("player")]
+position = Vector2(-211, -82)
+script = ExtResource("12_crp8i")
+player = NodePath("../Player")
+przesunieciex = -242
+
+[node name="Area2D" type="Area2D" parent="Game/Camera"]
+position = Vector2(-121, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Camera/Area2D"]
+position = Vector2(63, 27)
+shape = SubResource("RectangleShape2D_cxon3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/Camera"]
+position = Vector2(0, 32)
+sprite_frames = SubResource("SpriteFrames_jt2hq")
+animation = &"c2"
+autoplay = "c1"
+
+[node name="Timer" type="Timer" parent="Game/Camera"]
+wait_time = 6.0
+autostart = true
+
+[node name="Timer2" type="Timer" parent="Game/Camera"]
+wait_time = 0.5
+
+[node name="File" type="Area2D" parent="Game" node_paths=PackedStringArray("label", "player")]
+position = Vector2(55, -265)
+script = ExtResource("14_2y0d8")
+label = NodePath("../../Camera2D/Label3")
+player = NodePath("../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/File"]
+shape = SubResource("CircleShape2D_lg524")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/File"]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_3vaxv")
+animation = &"File"
+autoplay = "File"
+
+[node name="End" type="Area2D" parent="Game"]
+position = Vector2(178, -24)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("16_cfo8m")
+level1 = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/End"]
+shape = SubResource("CircleShape2D_la7ia")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/End"]
+sprite_frames = SubResource("SpriteFrames_3vaxv")
+animation = &"File"
+autoplay = "File"
+
+[node name="File2" type="Area2D" parent="Game" node_paths=PackedStringArray("label", "player")]
+position = Vector2(-109, -24)
+script = ExtResource("14_2y0d8")
+label = NodePath("../../Camera2D/Label2")
+player = NodePath("../Player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/File2"]
+shape = SubResource("CircleShape2D_lg524")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/File2"]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_3vaxv")
+animation = &"File"
+autoplay = "File"
+
+[node name="Ladder2" type="Area2D" parent="Game"]
+position = Vector2(-412, -264)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("9_ywbi0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Ladder2"]
+position = Vector2(15.5, 102)
+shape = SubResource("RectangleShape2D_uqey5")
+
+[node name="stairs" type="AnimatedSprite2D" parent="Game/Ladder2"]
+z_index = -1
+position = Vector2(15, 49)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder"
+autoplay = "Ladder"
+flip_h = true
+
+[node name="stairs2" type="AnimatedSprite2D" parent="Game/Ladder2"]
+z_index = -1
+position = Vector2(15, 111)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder2"
+autoplay = "Ladder2"
+flip_h = true
+
+[node name="wall2" type="AnimatedSprite2D" parent="Game"]
+position = Vector2(89, -162)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Game/wall2"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/wall2/StaticBody2D8"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sm20c")
+
+[node name="door2" type="StaticBody2D" parent="Game" node_paths=PackedStringArray("door_33", "door_22")]
+position = Vector2(-343, -293)
+script = ExtResource("10_m1ft1")
+doorunlockname = "7171"
+door_33 = NodePath("Door3")
+door_22 = NodePath("Door2")
+pin2 = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/door2"]
+position = Vector2(-16.5, 2)
+shape = SubResource("RectangleShape2D_qnuab")
+
+[node name="Door3" type="AnimatedSprite2D" parent="Game/door2"]
+z_index = 1
+position = Vector2(-33, 11)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Door"
+autoplay = "Door"
+
+[node name="Door2" type="AnimatedSprite2D" parent="Game/door2"]
+z_index = 1
+position = Vector2(-1, 11)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Door"
+autoplay = "Door"
+frame_progress = 0.564606
+flip_h = true
+
+[node name="KeuPad2" type="Area2D" parent="Game" node_paths=PackedStringArray("keypadart")]
+position = Vector2(-328, -282)
+script = ExtResource("11_ggrpx")
+keypadart = NodePath("../../Camera2D/PIN2")
+pin2 = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/KeuPad2"]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_es4jy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Game/KeuPad2"]
+z_index = -1
+sprite_frames = SubResource("SpriteFrames_i073v")
+animation = &"Pin"
+
+[node name="wall3" type="AnimatedSprite2D" parent="Game"]
+position = Vector2(-17, -282)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Game/wall3"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/wall3/StaticBody2D8"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sm20c")
+
+[node name="Ladder3" type="Area2D" parent="Game"]
+position = Vector2(-262, -264)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("9_ywbi0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Ladder3"]
+position = Vector2(15.5, 102)
+shape = SubResource("RectangleShape2D_uqey5")
+
+[node name="stairs" type="AnimatedSprite2D" parent="Game/Ladder3"]
+z_index = -1
+position = Vector2(15, 49)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder"
+autoplay = "Ladder"
+flip_h = true
+
+[node name="stairs2" type="AnimatedSprite2D" parent="Game/Ladder3"]
+z_index = -1
+position = Vector2(15, 111)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder2"
+autoplay = "Ladder2"
+flip_h = true
+
+[node name="wall4" type="AnimatedSprite2D" parent="Game"]
+position = Vector2(-68, -42)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Game/wall4"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/wall4/StaticBody2D8"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sm20c")
+
+[node name="Ladder4" type="Area2D" parent="Game"]
+position = Vector2(173, -264)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("9_ywbi0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/Ladder4"]
+position = Vector2(15.5, 102)
+shape = SubResource("RectangleShape2D_uqey5")
+
+[node name="stairs" type="AnimatedSprite2D" parent="Game/Ladder4"]
+z_index = -1
+position = Vector2(15, 49)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder"
+autoplay = "Ladder"
+flip_h = true
+
+[node name="stairs2" type="AnimatedSprite2D" parent="Game/Ladder4"]
+z_index = -1
+position = Vector2(15, 111)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Ladder2"
+autoplay = "Ladder2"
+flip_h = true
+
+[node name="wall5" type="AnimatedSprite2D" parent="Game"]
+position = Vector2(-305, -162)
+sprite_frames = SubResource("SpriteFrames_vabgm")
+animation = &"wall"
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="Game/wall5"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/wall5/StaticBody2D8"]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_sm20c")
+
+[node name="Enemy" type="Path2D" parent="."]
+position = Vector2(-79, -152)
+curve = SubResource("Curve2D_3t62b")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Enemy" node_paths=PackedStringArray("player")]
+position = Vector2(39, 8)
+rotation = 3.14159
+rotates = false
+script = ExtResource("17_lmbrn")
+player = NodePath("../../Game/Player")
+
+[node name="RayCast2D" type="RayCast2D" parent="Enemy/PathFollow2D"]
+target_position = Vector2(640, 0)
+collision_mask = 9
+
+[node name="Area2D" type="Area2D" parent="Enemy/PathFollow2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy/PathFollow2D/Area2D"]
+shape = SubResource("CapsuleShape2D_jg03x")
+
+[node name="Timer" type="Timer" parent="Enemy/PathFollow2D"]
+wait_time = 0.25
+one_shot = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Enemy/PathFollow2D"]
+position = Vector2(7.60554e-06, -3)
+rotation = 3.14159
+sprite_frames = SubResource("SpriteFrames_ruxue")
+animation = &"WalkNotSee"
+autoplay = "WalkNotSee"
+frame_progress = 0.877595
+flip_h = true
+
+[node name="Stairs1" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(121, -152)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs1"]
+position = Vector2(5, 2)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs1"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs1"]
+z_index = -1
+position = Vector2(5, -10)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"stairs"
+autoplay = "stairs"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs1"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Stairs2" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(121, -34)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs2"]
+position = Vector2(5, -8)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs2"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs2"]
+z_index = -1
+position = Vector2(5, -8)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Stairs2"
+autoplay = "Stairs2"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs2"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Stairs3" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(11, -272)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs3"]
+position = Vector2(5, 2)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs3"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs3"]
+z_index = -1
+position = Vector2(5, -10)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"stairs"
+autoplay = "stairs"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs3"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Stairs4" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(11, -154)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs4"]
+position = Vector2(5, -8)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs4"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs4"]
+z_index = -1
+position = Vector2(5, -8)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Stairs2"
+autoplay = "Stairs2"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs4"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Stairs5" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(-332, -152)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs5"]
+position = Vector2(5, 2)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs5"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs5"]
+z_index = -1
+position = Vector2(5, -10)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"stairs"
+autoplay = "stairs"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs5"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Stairs6" type="Area2D" parent="." node_paths=PackedStringArray("stairs")]
+position = Vector2(-332, -34)
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("19_bha7v")
+stairs = NodePath("../Stairs5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs6"]
+position = Vector2(5, -8)
+shape = SubResource("RectangleShape2D_okrlc")
+
+[node name="Timer" type="Timer" parent="Stairs6"]
+wait_time = 0.5
+one_shot = true
+
+[node name="stairs" type="AnimatedSprite2D" parent="Stairs6"]
+z_index = -1
+position = Vector2(5, -8)
+sprite_frames = SubResource("SpriteFrames_ko3rf")
+animation = &"Stairs2"
+autoplay = "Stairs2"
+flip_h = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Stairs6"]
+stream = ExtResource("22_61xhw")
+autoplay = true
+bus = &"SFX"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-104, -162)
+process_callback = 0
+
+[node name="PIN" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("label")]
+visible = false
+script = ExtResource("20_htd52")
+Good_PIN = "9393"
+label = NodePath("Label")
+pin2 = false
+
+[node name="1" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(-41, -31)
+signal_name = ["PP1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/1"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="2" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(0, -31)
+signal_name = ["PP2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/2"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="3" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(41, -31)
+signal_name = ["PP3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/3"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="4" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 10)
+signal_name = ["PP4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/4"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="5" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(0, 10)
+signal_name = ["PP5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/5"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="6" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(41, 10)
+signal_name = ["PP6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/6"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="7" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 51)
+signal_name = ["PP7"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/7"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="8" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(0, 51)
+signal_name = ["PP8"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/8"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="9" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(41, 51)
+signal_name = ["PP9"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/9"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="0" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(0, 92)
+signal_name = ["PP0"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/0"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Star" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 92)
+signal_name = ["PP*"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/Star"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Hash" parent="Camera2D/PIN" instance=ExtResource("7_bv873")]
+position = Vector2(41, 92)
+signal_name = ["PP#"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN/Hash"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/PIN"]
+z_index = 5
+position = Vector2(-161, 13)
+texture = ExtResource("21_l67pl")
+
+[node name="Label" type="Label" parent="Camera2D/PIN"]
+z_index = 10
+offset_left = -86.0
+offset_top = -131.0
+offset_right = 87.0
+offset_bottom = -71.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PIN2" type="Node2D" parent="Camera2D" node_paths=PackedStringArray("label")]
+visible = false
+script = ExtResource("20_htd52")
+Good_PIN = "7171"
+label = NodePath("Label")
+
+[node name="1" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(-41, -31)
+signal_name = ["PP1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/1"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="2" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(0, -31)
+signal_name = ["PP2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/2"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="3" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(41, -31)
+signal_name = ["PP3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/3"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="4" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 10)
+signal_name = ["PP4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/4"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="5" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(0, 10)
+signal_name = ["PP5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/5"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="6" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(41, 10)
+signal_name = ["PP6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/6"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="7" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 51)
+signal_name = ["PP7"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/7"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="8" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(0, 51)
+signal_name = ["PP8"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/8"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="9" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(41, 51)
+signal_name = ["PP9"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/9"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="0" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(0, 92)
+signal_name = ["PP0"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/0"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Star" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(-41, 92)
+signal_name = ["PP*"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/Star"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Hash" parent="Camera2D/PIN2" instance=ExtResource("7_bv873")]
+position = Vector2(41, 92)
+signal_name = ["PP#"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/PIN2/Hash"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_oqkma")
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera2D/PIN2"]
+z_index = 5
+position = Vector2(-161, 13)
+texture = ExtResource("21_l67pl")
+
+[node name="Label" type="Label" parent="Camera2D/PIN2"]
+z_index = 10
+offset_left = -86.0
+offset_top = -131.0
+offset_right = 87.0
+offset_bottom = -71.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Camera2D"]
+visible = false
+z_index = 10
+offset_left = -321.0
+offset_top = 108.0
+offset_right = 319.0
+offset_bottom = 179.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 18
+text = "Zmienić hasło 9393 na trudniejsze."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Camera2D/Label2"]
+z_index = 10
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 638.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 18
+text = "Zmienić hasło 9393 na trudniejsze."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Camera2D"]
+z_index = 10
+offset_left = -321.0
+offset_top = 108.0
+offset_right = 319.0
+offset_bottom = 179.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 18
+text = "Przypominam, należy zmienić hasło na 7171."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Camera2D/Label3"]
+z_index = 10
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 638.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("22_mja5w")
+theme_override_font_sizes/font_size = 18
+text = "Przypominam, należy zmienić hasło na 7171."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dekoracje" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-381, -42)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Chair"
+autoplay = "Chair"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-100, -282)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Table"
+autoplay = "Table"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-290, -282)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting2"
+autoplay = "Painting1"
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(178, -282)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting2"
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-190, -162)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting3"
+autoplay = "Painting3"
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="Dekoracje/AnimatedSprite2D5"]
+z_index = -1
+position = Vector2(32, 0)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting4"
+autoplay = "Painting4"
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-142, -282)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Chair"
+autoplay = "Chair"
+
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(32, -42)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Table"
+autoplay = "Table"
+
+[node name="AnimatedSprite2D9" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-174, -282)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting1"
+autoplay = "Painting1"
+
+[node name="AnimatedSprite2D10" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-161, -42)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Painting1"
+
+[node name="AnimatedSprite2D11" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-166, -42)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Table"
+autoplay = "Table"
+
+[node name="AnimatedSprite2D12" type="AnimatedSprite2D" parent="Dekoracje"]
+z_index = -1
+position = Vector2(-109, -162)
+sprite_frames = SubResource("SpriteFrames_voq0y")
+animation = &"Chair"
+autoplay = "Chair"
+
+[connection signal="body_entered" from="Game/Ladder" to="Game/Ladder" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/Ladder" to="Game/Ladder" method="_on_body_exited"]
+[connection signal="body_entered" from="Game/KeuPad" to="Game/KeuPad" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/KeuPad" to="Game/KeuPad" method="_on_body_exited"]
+[connection signal="body_entered" from="Game/Camera/Area2D" to="Game/Camera" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Game/Camera/Area2D" to="Game/Camera" method="_on_area_2d_body_exited"]
+[connection signal="timeout" from="Game/Camera/Timer" to="Game/Camera" method="_on_timer_timeout"]
+[connection signal="timeout" from="Game/Camera/Timer2" to="Game/Camera" method="_on_timer_2_timeout"]
+[connection signal="body_entered" from="Game/End" to="Game/End" method="_on_body_entered"]
+[connection signal="body_entered" from="Game/Ladder2" to="Game/Ladder2" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/Ladder2" to="Game/Ladder2" method="_on_body_exited"]
+[connection signal="body_entered" from="Game/KeuPad2" to="Game/KeuPad2" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/KeuPad2" to="Game/KeuPad2" method="_on_body_exited"]
+[connection signal="body_entered" from="Game/Ladder3" to="Game/Ladder3" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/Ladder3" to="Game/Ladder3" method="_on_body_exited"]
+[connection signal="body_entered" from="Game/Ladder4" to="Game/Ladder4" method="_on_body_entered"]
+[connection signal="body_exited" from="Game/Ladder4" to="Game/Ladder4" method="_on_body_exited"]
+[connection signal="timeout" from="Enemy/PathFollow2D/Timer" to="Enemy/PathFollow2D" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs1" to="Stairs1" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs1" to="Stairs1" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs1/Timer" to="Stairs1" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs2" to="Stairs2" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs2" to="Stairs2" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs2/Timer" to="Stairs2" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs3" to="Stairs3" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs3" to="Stairs3" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs3/Timer" to="Stairs3" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs4" to="Stairs4" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs4" to="Stairs4" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs4/Timer" to="Stairs4" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs5" to="Stairs5" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs5" to="Stairs5" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs5/Timer" to="Stairs5" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Stairs6" to="Stairs6" method="_on_body_entered"]
+[connection signal="body_exited" from="Stairs6" to="Stairs6" method="_on_body_exited"]
+[connection signal="timeout" from="Stairs6/Timer" to="Stairs6" method="_on_timer_timeout"]

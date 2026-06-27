@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://crnrm71rqmepv"]
+
+[ext_resource type="Script" path="res://Towers/RedTowerPanel.gd" id="1_ma8ma"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="2_37pru"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ea6on"]
+bg_color = Color(0.0666667, 0.0784314, 0.0588235, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="RedTowerPanel" type="Panel"]
+modulate = Color(1, 1, 1, 0.584314)
+custom_minimum_size = Vector2(60, 80)
+offset_left = 71.0
+offset_top = -3.0
+offset_right = 151.0
+offset_bottom = 77.0
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ea6on")
+script = ExtResource("1_ma8ma")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0249999
+anchor_top = 0.025
+anchor_right = 0.0249999
+anchor_bottom = 0.025
+offset_left = 34.0
+offset_top = 51.0
+offset_right = 61.0
+offset_bottom = 77.0
+theme_override_fonts/font = ExtResource("2_37pru")
+theme_override_font_sizes/font_size = 18
+text = "10"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

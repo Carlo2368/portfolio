@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://gs0jetcgsnvg"]
+
+[ext_resource type="Script" path="res://Scripts/file.gd" id="1_ou8jm"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="2_8alkw"]
+[ext_resource type="Texture2D" uid="uid://d0rks2s112ejv" path="res://Assets/New Piskel(1).png" id="2_mfsc5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e4iv"]
+radius = 32.3883
+
+[node name="File" type="Area2D"]
+collision_layer = 256
+collision_mask = 256
+script = ExtResource("1_ou8jm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6e4iv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mfsc5")
+
+[node name="Label" type="Label" parent="."]
+offset_top = 289.0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("2_8alkw")
+theme_override_font_sizes/font_size = 18
+text = "This is test size for some computer safety tips."
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

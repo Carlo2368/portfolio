@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bruvvud1mgjem"]
+
+[ext_resource type="Script" path="res://mouse_raycast.gd" id="1_836gi"]
+
+[node name="RayCast2D" type="RayCast2D"]
+process_mode = 3
+target_position = Vector2(0, 0)
+hit_from_inside = true
+collide_with_areas = true
+script = ExtResource("1_836gi")

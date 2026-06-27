@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3 uid="uid://b40pih2e6jjfn"]
+
+[ext_resource type="Texture2D" uid="uid://dgbjtvwx8x3v0" path="res://Assets/SecurityBotIdle.png" id="2_166vj"]
+[ext_resource type="Script" path="res://Scripts/player (2).gd" id="3_yt4i3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7emm"]
+atlas = ExtResource("2_166vj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jce6l"]
+atlas = ExtResource("2_166vj")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gecq"]
+atlas = ExtResource("2_166vj")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8y7g2"]
+atlas = ExtResource("2_166vj")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kepp4"]
+atlas = ExtResource("2_166vj")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1lnip"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7emm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jce6l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gecq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8y7g2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kepp4")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_to7pk"]
+radius = 7.0
+height = 21.0
+
+[node name="Player" type="CharacterBody2D"]
+position = Vector2(0, -8)
+scale = Vector2(2, 2)
+script = ExtResource("3_yt4i3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1lnip")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.712482
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.5)
+shape = SubResource("CapsuleShape2D_to7pk")
+
+[node name="CoyoteTime" type="Timer" parent="."]
+wait_time = 0.15
+
+[node name="JumpBuffer" type="Timer" parent="."]
+wait_time = 0.3
+
+[connection signal="timeout" from="CoyoteTime" to="." method="_on_coyote_time_timeout"]
+[connection signal="timeout" from="JumpBuffer" to="." method="_on_jump_buffer_timeout"]

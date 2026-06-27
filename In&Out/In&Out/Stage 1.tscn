@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://wseki4j7ojwy"]
+
+[ext_resource type="PackedScene" uid="uid://jn2rceiqhdmc" path="res://Mobs/solider_a.tscn" id="2_n3pc2"]
+
+[sub_resource type="Curve2D" id="Curve2D_13his"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -25, 98, 0, 0, 0, 0, 220, 98, 0, 0, 0, 0, 220, 220, 0, 0, 0, 0, 420, 220, 0, 0, 0, 0, 420, 140, 0, 0, 0, 0, 540, 140, 0, 0, 0, 0, 540, 220, 0, 0, 0, 0, 680, 220)
+}
+point_count = 8
+
+[node name="Path2D" type="Path2D"]
+curve = SubResource("Curve2D_13his")
+
+[node name="PathSpawner" type="PathFollow2D" parent="."]
+position = Vector2(-25, 98)
+loop = false
+
+[node name="Solider A" parent="PathSpawner" instance=ExtResource("2_n3pc2")]

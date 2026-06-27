@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://b2kxkx4fjteoy"]
+
+[ext_resource type="Texture2D" uid="uid://btlpqe8n6ofxw" path="res://Assets/srodek_pliku_txt-1.png.png" id="1_03jx0"]
+[ext_resource type="Texture2D" uid="uid://gr5yf3qsrrlg" path="res://Assets/pasek_zamkniecia-1.png.png" id="2_56pam"]
+[ext_resource type="PackedScene" uid="uid://dnheikck4u17c" path="res://Scenes/button.tscn" id="3_rvm3i"]
+[ext_resource type="Script" path="res://Scripts/game_logic.gd" id="4_sw4ki"]
+[ext_resource type="Theme" uid="uid://bw7cqtyd1tjot" path="res://text.tres" id="5_odms2"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="6_0b0wd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx30h"]
+size = Vector2(125, 125)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1t035"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1pm35"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hdfwt"]
+
+[node name="Tutorial_txt" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 13)
+scale = Vector2(2.7, 1.925)
+texture = ExtResource("1_03jx0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("2_56pam")
+
+[node name="Button" parent="." instance=ExtResource("3_rvm3i")]
+position = Vector2(322, -182)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L0", "U5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button"]
+shape = SubResource("RectangleShape2D_bx30h")
+
+[node name="GameLogic" type="Node2D" parent="."]
+script = ExtResource("4_sw4ki")
+ButtonFunctions = [["L0", "res://Scenes/Desktop.tscn"]]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 30.0
+offset_bottom = 360.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("5_odms2")
+theme_override_colors/font_readonly_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_0b0wd")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1t035")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1pm35")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_hdfwt")
+text = "
+
+  Cytaty, które mnie inspirują:
+
+ 1. \"Nie musisz być wielki, żeby zacząć, ale musisz
+ zacząć, żeby być wielki.\" — Zig Ziglar
+ 2. \"Sukces to suma małych wysiłków powtarzanych
+ każdego dnia.\" — Robert Collier
+ 4. \"Zamiast czekać, aż burza minie, naucz się 
+ tańczyć w deszczu.\" — Vivian Greene
+ 5. \"Cokolwiek robisz, rób to dobrze.\" — Walt Disney"
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+metadata/_edit_use_anchors_ = true

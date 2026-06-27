@@ -1,0 +1,154 @@
+[gd_scene load_steps=17 format=3 uid="uid://b2gp6xn111h02"]
+
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="1_jmadf"]
+[ext_resource type="Script" path="res://Scripts/game_logic.gd" id="2_isddd"]
+[ext_resource type="PackedScene" uid="uid://dnheikck4u17c" path="res://Scenes/button.tscn" id="4_pug5v"]
+[ext_resource type="Script" path="res://Scripts/command_managger.gd" id="4_sqt5q"]
+[ext_resource type="Texture2D" uid="uid://gr5yf3qsrrlg" path="res://Assets/pasek_zamkniecia-1.png.png" id="5_i5mhw"]
+
+[sub_resource type="Gradient" id="Gradient_iwu6v"]
+offsets = PackedFloat32Array(0, 0.996599, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5g0fs"]
+gradient = SubResource("Gradient_iwu6v")
+width = 260
+
+[sub_resource type="Theme" id="Theme_mowfp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oap3t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6hlf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ww6cr"]
+
+[sub_resource type="Theme" id="Theme_p6ktv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_akw8j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6uvie"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wjg3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ue6so"]
+size = Vector2(125, 125)
+
+[node name="Terminal" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.00001, -3.33786e-06)
+scale = Vector2(2.47692, 360)
+texture = SubResource("GradientTexture1D_5g0fs")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -41.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_mowfp")
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_jmadf")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oap3t")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_6hlf8")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ww6cr")
+max_length = 35
+context_menu_enabled = false
+caret_blink = true
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 8.0
+offset_right = 30.0
+offset_bottom = 316.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = SubResource("Theme_p6ktv")
+theme_override_colors/font_readonly_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_jmadf")
+theme_override_font_sizes/font_size = 9
+theme_override_styles/normal = SubResource("StyleBoxEmpty_akw8j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6uvie")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_wjg3g")
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+virtual_keyboard_enabled = false
+
+[node name="Path" type="TextEdit" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -41.0
+offset_right = 206.0
+grow_vertical = 0
+theme_override_colors/font_readonly_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/selection_color = Color(1, 1, 1, 1)
+theme_override_colors/font_selected_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_jmadf")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxEmpty_akw8j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6uvie")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_wjg3g")
+text = "C:\\Users\\User1> "
+editable = false
+context_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+scroll_smooth = true
+
+[node name="GameLogic" type="Node2D" parent="."]
+script = ExtResource("2_isddd")
+ButtonFunctions = [["L0", "res://Scenes/Desktop.tscn"]]
+
+[node name="CommandManagger" type="Node2D" parent="."]
+script = ExtResource("4_sqt5q")
+"wskazówki" = ["Używaj silnych haseł – Twórz unikalne hasła dla różnych kont, najlepiej długie i złożone.", "Nie udostępniaj danych osobowych – Unikaj podawania adresu, numeru telefonu czy PESEL w sieci.", "Weryfikuj strony internetowe – Sprawdzaj, czy strona jest bezpieczna (https:// i kłódka w pasku adresu).", "Uważaj na podejrzane linki i załączniki – Nie klikaj w linki z nieznanych źródeł, mogą zawierać wirusy.", "Aktualizuj oprogramowanie – Regularnie aktualizuj system operacyjny, przeglądarkę i programy antywirusowe.", "Korzystaj z dwustopniowej weryfikacji – Włącz dodatkową ochronę logowania w serwisach, które to oferują.", "Unikaj publicznych sieci Wi-Fi – Jeśli musisz, używaj VPN do szyfrowania połączenia.", "Sprawdzaj uprawnienia aplikacji – Nie instaluj aplikacji, które żądają niepotrzebnych dostępów do danych.", "Twórz kopie zapasowe – Regularnie zapisuj ważne pliki na dysku zewnętrznym lub w chmurze.", "Bądź ostrożny w mediach społecznościowych – Nie udostępniaj zbyt wielu informacji o sobie publicznie."]
+
+[node name="Timer3" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="."]
+one_shot = true
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+texture = ExtResource("5_i5mhw")
+
+[node name="Button" parent="." instance=ExtResource("4_pug5v")]
+position = Vector2(322, -182)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L0", "U2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Button"]
+shape = SubResource("RectangleShape2D_ue6so")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+texture = ExtResource("5_i5mhw")
+
+[connection signal="timeout" from="Timer3" to="CommandManagger" method="_on_timer_3_timeout"]
+[connection signal="timeout" from="Timer2" to="CommandManagger" method="_on_timer_2_timeout"]
+[connection signal="timeout" from="Timer" to="CommandManagger" method="_on_timer_timeout"]

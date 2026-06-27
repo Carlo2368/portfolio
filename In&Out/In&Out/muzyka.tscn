@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c7satj2ssbrps"]
+
+[ext_resource type="AudioStream" uid="uid://c11j8gomvd5by" path="res://muzykaisfx/Project_75_3.mp3" id="1_01ltn"]
+[ext_resource type="AudioStream" uid="uid://bpqtmrn4up33r" path="res://muzykaisfx/Project_74_3.mp3" id="2_n3la6"]
+[ext_resource type="Script" path="res://muzyka.gd" id="2_y624q"]
+
+[node name="MainMusic" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_01ltn")
+volume_db = 4.0
+max_distance = 1.9e+08
+attenuation = 1e-05
+bus = &"Music"
+parameters/looping = true
+script = ExtResource("2_y624q")
+
+[node name="FirstMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_n3la6")
+max_distance = 1.9e+08
+bus = &"Music"

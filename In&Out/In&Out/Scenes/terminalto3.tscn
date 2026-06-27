@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnxnco651ocvx"]
+
+[ext_resource type="Script" path="res://Scripts/terminalto_3.gd" id="1_blvuw"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_blvuw")

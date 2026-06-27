@@ -1,0 +1,161 @@
+[gd_scene load_steps=6 format=3 uid="uid://chcg0so10ww5f"]
+
+[ext_resource type="PackedScene" uid="uid://dnheikck4u17c" path="res://Scenes/button.tscn" id="1_vrvve"]
+[ext_resource type="Texture2D" uid="uid://cguyx0fuduthv" path="res://icon.svg" id="2_u73uh"]
+[ext_resource type="Script" path="res://Scripts/game_logic.gd" id="3_lg56g"]
+[ext_resource type="Script" path="res://Scripts/menu_manager.gd" id="4_1glg8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta65s"]
+size = Vector2(125, 125)
+
+[node name="Desktop" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Icons" type="Node2D" parent="."]
+
+[node name="Button" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-500, -250)
+signal_name = "L1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button2" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-500, -150)
+locked = true
+locked_changed = true
+signal_name = "L2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button2"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button2"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button3" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-500, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button3"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button3"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button4" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-500, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button4"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button4"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button5" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-400, -250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button5"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button5"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button6" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-400, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button6"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button6"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button7" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-400, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button7"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button7"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button8" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-300, -250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button8"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button8"]
+texture = ExtResource("2_u73uh")
+
+[node name="Button9" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-300, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Button9"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Button9"]
+texture = ExtResource("2_u73uh")
+
+[node name="Bar" type="Node2D" parent="."]
+position = Vector2(0, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="Bar"]
+scale = Vector2(9, 0.4)
+texture = ExtResource("2_u73uh")
+
+[node name="Button" parent="Bar" instance=ExtResource("1_vrvve")]
+position = Vector2(-550, 0)
+scale = Vector2(0.4, 0.4)
+locked = true
+signal_name = "Quit?"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bar/Button"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bar/Button"]
+texture = ExtResource("2_u73uh")
+
+[node name="GameLogic" type="Node2D" parent="."]
+script = ExtResource("3_lg56g")
+ButtonFunctions = [["L1", "res://Scenes/Scene_1.tscn"], ["L2", "res://Scenes/Scene_2.tscn"]]
+
+[node name="MenuManager" type="Node2D" parent="."]
+script = ExtResource("4_1glg8")
+
+[node name="QuitPopOut" type="Node2D" parent="MenuManager"]
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/QuitPopOut"]
+scale = Vector2(5, 3)
+texture = ExtResource("2_u73uh")
+
+[node name="QuitMenu" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+signal_name = "QuitMenu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/QuitMenu"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/QuitPopOut/QuitMenu"]
+texture = ExtResource("2_u73uh")
+
+[node name="Cancel" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+position = Vector2(200, 0)
+signal_name = "Quit?"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/Cancel"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/QuitPopOut/Cancel"]
+texture = ExtResource("2_u73uh")
+
+[node name="QuitGame" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+position = Vector2(-200, 0)
+signal_name = "QuitGame"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/QuitGame"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/QuitPopOut/QuitGame"]
+texture = ExtResource("2_u73uh")

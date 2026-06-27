@@ -1,0 +1,526 @@
+[gd_scene load_steps=28 format=3 uid="uid://chcg0so10ww5f"]
+
+[ext_resource type="PackedScene" uid="uid://dnheikck4u17c" path="res://Scenes/button.tscn" id="1_vrvve"]
+[ext_resource type="Texture2D" uid="uid://d3n7y2ey07rps" path="res://Assets/tlo2-1.png.png" id="1_yt1j4"]
+[ext_resource type="Texture2D" uid="uid://2111osak277q" path="res://Assets/New Piskel-1.png(3).png" id="3_le1he"]
+[ext_resource type="Script" path="res://Scripts/game_logic.gd" id="3_lg56g"]
+[ext_resource type="Script" path="res://Scripts/menu_manager.gd" id="4_1glg8"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="4_icpv1"]
+[ext_resource type="Script" path="res://Scripts/late_signal_sender.gd" id="4_njyqn"]
+[ext_resource type="Texture2D" uid="uid://dh1y2cmj866eq" path="res://Assets/pasek_pulpit-1.png.png" id="5_d64pi"]
+[ext_resource type="Texture2D" uid="uid://c5efkscnm05u2" path="res://Assets/New Piskel-1.png(2).png" id="5_dqn10"]
+[ext_resource type="Theme" uid="uid://bw7cqtyd1tjot" path="res://text.tres" id="6_ljdgm"]
+[ext_resource type="Script" path="res://Scripts/sound_options.gd" id="6_q7q7t"]
+[ext_resource type="Texture2D" uid="uid://cmybbsrd30376" path="res://Assets/New Piskel-1.png(4).png" id="6_uc1si"]
+[ext_resource type="Script" path="res://Scripts/save_progress.gd" id="6_ynwc8"]
+[ext_resource type="Script" path="res://Scripts/audio_options.gd" id="7_1g3fw"]
+[ext_resource type="Script" path="res://Scripts/haslotext.gd" id="7_hmrbh"]
+[ext_resource type="Texture2D" uid="uid://drke65ui7wnyu" path="res://Assets/okno_opcji_oraz_wyjscia-1.png.png" id="9_4tsk1"]
+[ext_resource type="Texture2D" uid="uid://ccey5pj448ekk" path="res://Assets/ikonki_wyjscia-1.png.png" id="10_oigkj"]
+[ext_resource type="Texture2D" uid="uid://dep1j8336v7qb" path="res://Assets/kosz-1.png.png" id="11_rsgru"]
+[ext_resource type="Texture2D" uid="uid://dcl34t3rk5fnl" path="res://Assets/pasek_zamkniecia-1.png(1).png" id="12_kciqo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ta65s"]
+size = Vector2(142.857, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0a6pe"]
+size = Vector2(100, 97.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7sg68"]
+atlas = ExtResource("10_oigkj")
+region = Rect2(80, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vchg3"]
+atlas = ExtResource("10_oigkj")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybfi4"]
+atlas = ExtResource("10_oigkj")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2t3tq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7sg68")
+}],
+"loop": true,
+"name": &"Back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vchg3")
+}],
+"loop": true,
+"name": &"DontSave",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybfi4")
+}],
+"loop": true,
+"name": &"Save",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq7ag"]
+size = Vector2(120, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jao7j"]
+size = Vector2(80, 80)
+
+[node name="Desktop" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(320.5, 160.5)
+scale = Vector2(1.25195, 1.25391)
+texture = ExtResource("1_yt1j4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Icons" type="Node2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Console" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-290, -149)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L1"]
+lock_name = "B2"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Console"]
+position = Vector2(-7.62939e-06, -1.42859)
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Console"]
+scale = Vector2(4, 4)
+texture = ExtResource("3_le1he")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/Console"]
+
+[node name="Label" type="Label" parent="Icons/Console/CanvasLayer"]
+offset_left = 7.0
+offset_top = 50.0
+offset_right = 55.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 9
+text = "Terminal"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="game1" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-290, -88)
+scale = Vector2(0.35, 0.35)
+locked_changed = true
+signal_name = ["L2"]
+lock_name = "B1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/game1"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/game1"]
+scale = Vector2(4, 4)
+texture = ExtResource("5_dqn10")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/game1"]
+
+[node name="Label" type="Label" parent="Icons/game1/CanvasLayer"]
+offset_left = 6.0
+offset_top = 112.0
+offset_right = 54.0
+offset_bottom = 128.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 9
+text = "Gra"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Tutorial" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(276, -66)
+scale = Vector2(0.35, 0.35)
+locked = true
+signal_name = ["L4"]
+lock_name = "U4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Tutorial"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Tutorial"]
+scale = Vector2(4, 4)
+texture = ExtResource("6_uc1si")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/Tutorial"]
+
+[node name="Label" type="Label" parent="Icons/Tutorial/CanvasLayer"]
+offset_left = 568.0
+offset_top = 139.0
+offset_right = 628.0
+offset_bottom = 161.0
+theme_override_colors/font_color = Color(0.786858, 0.118591, 1.92523e-07, 1)
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 18
+text = "Hasło"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("7_hmrbh")
+
+[node name="Twórcy" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-230, -150)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L5"]
+lock_name = "U5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Twórcy"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Twórcy"]
+scale = Vector2(4, 4)
+texture = ExtResource("6_uc1si")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/Twórcy"]
+
+[node name="Label" type="Label" parent="Icons/Twórcy/CanvasLayer"]
+offset_left = 66.0
+offset_top = 50.0
+offset_right = 114.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 9
+text = "Zakupy"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Cytaty" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-230, -88)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L6"]
+lock_name = "U6"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Cytaty"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Cytaty"]
+scale = Vector2(4, 4)
+texture = ExtResource("6_uc1si")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/Cytaty"]
+
+[node name="Cytaty" type="Label" parent="Icons/Cytaty/CanvasLayer"]
+offset_left = 66.0
+offset_top = 112.0
+offset_right = 114.0
+offset_bottom = 128.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 9
+text = "Cytaty"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Stuff2" parent="Icons" instance=ExtResource("1_vrvve")]
+position = Vector2(-167, -150)
+scale = Vector2(0.35, 0.35)
+signal_name = ["L7"]
+lock_name = "U7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Icons/Stuff2"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Icons/Stuff2"]
+scale = Vector2(4, 4)
+texture = ExtResource("6_uc1si")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Icons/Stuff2"]
+
+[node name="Label" type="Label" parent="Icons/Stuff2/CanvasLayer"]
+offset_left = 128.0
+offset_top = 50.0
+offset_right = 176.0
+offset_bottom = 66.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 9
+text = "Cyber"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Bar" type="Node2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="Bar"]
+position = Vector2(0, 1)
+texture = ExtResource("5_d64pi")
+
+[node name="Settings" parent="." instance=ExtResource("1_vrvve")]
+position = Vector2(66, 341)
+scale = Vector2(0.25, 0.25)
+signal_name = ["Settings"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Settings"]
+position = Vector2(-8, 0)
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="PowerButton" parent="." instance=ExtResource("1_vrvve")]
+position = Vector2(20, 341)
+scale = Vector2(0.4, 0.4)
+signal_name = ["Quit?"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PowerButton"]
+position = Vector2(-3.8147e-06, 1.25)
+shape = SubResource("RectangleShape2D_0a6pe")
+
+[node name="MenuManager" type="Node2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("4_1glg8")
+
+[node name="QuitPopOut" type="Node2D" parent="MenuManager"]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/QuitPopOut"]
+scale = Vector2(1.5, 1)
+texture = ExtResource("9_4tsk1")
+
+[node name="QuitGameSave" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+position = Vector2(-110, 0)
+scale = Vector2(0.35, 0.35)
+signal_name = ["QuitGameSave"]
+
+[node name="Label" type="Label" parent="MenuManager/QuitPopOut/QuitGameSave"]
+offset_left = -97.1429
+offset_top = 80.0
+offset_right = 94.8571
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 36
+text = "Wyjdź i 
+zapisz"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/QuitGameSave"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MenuManager/QuitPopOut/QuitGameSave"]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_2t3tq")
+animation = &"Save"
+
+[node name="QuitGameNoSave" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+scale = Vector2(0.35, 0.35)
+signal_name = ["QuitGameNoSave"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/QuitGameNoSave"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MenuManager/QuitPopOut/QuitGameNoSave"]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_2t3tq")
+animation = &"DontSave"
+
+[node name="Label" type="Label" parent="MenuManager/QuitPopOut/QuitGameNoSave"]
+offset_left = -97.1429
+offset_top = 80.0
+offset_right = 94.8571
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 36
+text = "Wyjdź bez
+zapisu"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Cancel" parent="MenuManager/QuitPopOut" instance=ExtResource("1_vrvve")]
+position = Vector2(110, 0)
+scale = Vector2(0.35, 0.35)
+signal_name = ["Quit?"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/QuitPopOut/Cancel"]
+shape = SubResource("RectangleShape2D_ta65s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MenuManager/QuitPopOut/Cancel"]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_2t3tq")
+animation = &"Back"
+
+[node name="Label" type="Label" parent="MenuManager/QuitPopOut/Cancel"]
+offset_left = -97.1429
+offset_top = 80.0
+offset_right = 94.8571
+offset_bottom = 124.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 36
+text = "Powrót"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="MenuManager/QuitPopOut"]
+offset_left = -321.0
+offset_top = -180.0
+offset_right = -192.0
+offset_bottom = 181.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect2" type="ColorRect" parent="MenuManager/QuitPopOut"]
+offset_left = 192.0
+offset_top = -180.0
+offset_right = 321.0
+offset_bottom = 181.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect3" type="ColorRect" parent="MenuManager/QuitPopOut"]
+offset_left = -192.0
+offset_top = -180.0
+offset_right = 192.0
+offset_bottom = -123.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect4" type="ColorRect" parent="MenuManager/QuitPopOut"]
+offset_left = -192.0
+offset_top = 123.0
+offset_right = 192.0
+offset_bottom = 180.0
+color = Color(1, 1, 1, 0)
+
+[node name="Settings" type="Node2D" parent="MenuManager"]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/Settings"]
+scale = Vector2(1.6, 1.25)
+texture = ExtResource("9_4tsk1")
+
+[node name="DeleteProgress" parent="MenuManager/Settings" instance=ExtResource("1_vrvve")]
+position = Vector2(171, 91)
+scale = Vector2(0.35, 0.35)
+signal_name = ["DeleteProgress"]
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/Settings/DeleteProgress"]
+scale = Vector2(3, 3)
+texture = ExtResource("11_rsgru")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/Settings/DeleteProgress"]
+shape = SubResource("RectangleShape2D_tq7ag")
+
+[node name="Label" type="Label" parent="MenuManager/Settings/DeleteProgress"]
+offset_left = -282.857
+offset_top = -60.0
+offset_right = -66.8571
+offset_bottom = 31.0
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 36
+text = "Wyczyść
+zapis gry"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Cancel" parent="MenuManager/Settings" instance=ExtResource("1_vrvve")]
+position = Vector2(178, -98)
+scale = Vector2(0.35, 0.35)
+signal_name = ["Settings"]
+
+[node name="Sprite2D" type="Sprite2D" parent="MenuManager/Settings/Cancel"]
+scale = Vector2(4, 4)
+texture = ExtResource("12_kciqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MenuManager/Settings/Cancel"]
+position = Vector2(0, -3.05176e-05)
+shape = SubResource("RectangleShape2D_jao7j")
+
+[node name="ColorRect2" type="ColorRect" parent="MenuManager/Settings"]
+offset_left = 192.0
+offset_top = -180.0
+offset_right = 321.0
+offset_bottom = 181.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect" type="ColorRect" parent="MenuManager/Settings"]
+offset_left = -321.0
+offset_top = -180.0
+offset_right = -192.0
+offset_bottom = 181.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect3" type="ColorRect" parent="MenuManager/Settings"]
+offset_left = -321.0
+offset_top = 112.0
+offset_right = 321.0
+offset_bottom = 181.0
+color = Color(1, 1, 1, 0)
+
+[node name="ColorRect4" type="ColorRect" parent="MenuManager/Settings"]
+offset_left = -321.0
+offset_top = -180.0
+offset_right = 321.0
+offset_bottom = -111.0
+color = Color(1, 1, 1, 0)
+
+[node name="Options" type="Control" parent="MenuManager/Settings"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -35.0
+offset_top = -15.0
+offset_right = 5.0
+offset_bottom = 25.0
+script = ExtResource("6_q7q7t")
+
+[node name="SoundOptions" type="Control" parent="MenuManager/Settings/Options"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_1g3fw")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuManager/Settings/Options/SoundOptions"]
+layout_mode = 0
+offset_left = -132.0
+offset_top = -68.0
+offset_right = 200.0
+offset_bottom = 83.0
+
+[node name="Muzyka2" type="Label" parent="MenuManager/Settings/Options/SoundOptions/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("6_ljdgm")
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 27
+text = "      Muzyka"
+
+[node name="Muzyka" type="HSlider" parent="MenuManager/Settings/Options/SoundOptions/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("6_ljdgm")
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="Efekty dżwiękowe" type="Label" parent="MenuManager/Settings/Options/SoundOptions/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("6_ljdgm")
+theme_override_fonts/font = ExtResource("4_icpv1")
+theme_override_font_sizes/font_size = 27
+text = "  Efekty dźwiękowe
+"
+
+[node name="Efekty dźwiękowe" type="HSlider" parent="MenuManager/Settings/Options/SoundOptions/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="GameLogic" type="Node2D" parent="."]
+position = Vector2(320, 180)
+script = ExtResource("3_lg56g")
+ButtonFunctions = [["L1", "res://Scenes/tto3.tscn"], ["L2", "res://Scenes/scene2load.tscn"], ["L3", "res://Scenes/scene_3.tscn"], ["L4", "res://Scenes/tutorial_txt.tscn"], ["L5", "res://Scenes/twórcy.tscn"], ["L6", "res://Scenes/cytaty.tscn"], ["L7", "res://Scenes/cyber.tscn"]]
+
+[node name="LateSignalSender" type="Node2D" parent="GameLogic"]
+script = ExtResource("4_njyqn")
+
+[node name="SaveProgress" type="Node2D" parent="GameLogic"]
+script = ExtResource("6_ynwc8")
+SavePath = "user://savegame.save"
+
+[connection signal="mouse_exited" from="MenuManager/Settings/Options/SoundOptions" to="MenuManager/Settings/Options/SoundOptions" method="_on_mouse_exited"]
+[connection signal="mouse_exited" from="MenuManager/Settings/Options/SoundOptions/VBoxContainer/Muzyka" to="MenuManager/Settings/Options/SoundOptions" method="_on_muzyka_mouse_exited"]
+[connection signal="mouse_exited" from="MenuManager/Settings/Options/SoundOptions/VBoxContainer/Efekty dżwiękowe" to="MenuManager/Settings/Options/SoundOptions" method="_on_efekty_dżwiękowe_mouse_exited"]

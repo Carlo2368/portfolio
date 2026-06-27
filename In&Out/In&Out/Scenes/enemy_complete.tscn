@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://q3qbmrw44hva"]
+
+[ext_resource type="PackedScene" uid="uid://ds3y0ndx1jdjr" path="res://Scenes/topenemy.tscn" id="1_cj3xm"]
+
+[sub_resource type="Curve2D" id="Curve2D_cmvii"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 146, -7, 0, 0, 0, 0, 57, -6, 0, 0, 0, 0, 58, -101, 0, 0, 0, 0, 144, -100, 0, 0, 0, 0, 146, -7)
+}
+point_count = 5
+
+[node name="EnemyComplete" type="Path2D"]
+curve = SubResource("Curve2D_cmvii")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+
+[node name="Enemywalk" parent="PathFollow2D" instance=ExtResource("1_cj3xm")]

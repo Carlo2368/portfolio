@@ -1,0 +1,327 @@
+[gd_scene load_steps=20 format=3 uid="uid://cpf1wnoligm6w"]
+
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="1_4xyj8"]
+[ext_resource type="Script" path="res://Scripts/endingtext.gd" id="1_5p4pi"]
+[ext_resource type="Script" path="res://Scripts/timerend.gd" id="3_mgorl"]
+
+[sub_resource type="Animation" id="Animation_su5md"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_5q715"]
+resource_name = "type1"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("1:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t8iru"]
+_data = {
+"RESET": SubResource("Animation_su5md"),
+"type1": SubResource("Animation_5q715")
+}
+
+[sub_resource type="Animation" id="Animation_od2p7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("2:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_cok6i"]
+resource_name = "type2"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("2:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nuvmv"]
+_data = {
+"RESET": SubResource("Animation_od2p7"),
+"type2": SubResource("Animation_cok6i")
+}
+
+[sub_resource type="Animation" id="Animation_1w303"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_5wqch"]
+resource_name = "type3"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_wbuk1"]
+resource_name = "typex"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("3:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.166667, 12),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34avr"]
+_data = {
+"RESET": SubResource("Animation_1w303"),
+"type3": SubResource("Animation_5wqch"),
+"typex": SubResource("Animation_wbuk1")
+}
+
+[sub_resource type="Animation" id="Animation_4jypd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("4:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_aycr3"]
+resource_name = "type4"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("4:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ny5lx"]
+_data = {
+"RESET": SubResource("Animation_4jypd"),
+"type4": SubResource("Animation_aycr3")
+}
+
+[sub_resource type="Animation" id="Animation_7u2al"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("5:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_rgdaw"]
+resource_name = "type5"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("5:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8fpb"]
+_data = {
+"RESET": SubResource("Animation_7u2al"),
+"type5": SubResource("Animation_rgdaw")
+}
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("1_5p4pi")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+offset_left = -24.0
+offset_top = -15.0
+offset_right = 655.0
+offset_bottom = 391.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="1" type="Label" parent="CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_4xyj8")
+theme_override_font_sizes/font_size = 45
+text = "
+Zadanie wykonane"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="2" type="Label" parent="CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_4xyj8")
+theme_override_font_sizes/font_size = 27
+text = "
+
+
+
+Właśnie wykradłeś dane niewinnego
+użytkownika. Powinieneś być z
+siebie dumny. Poznałeś także
+podstawową więdzę z bezpieczeństwa
+w sieci.
+"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="3" type="Label" parent="CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_4xyj8")
+theme_override_font_sizes/font_size = 27
+text = "
+
+
+
+Bartosz Cyrynowski
+Bartosz Kuć
+Krzysztof Dzięgielewski
+Carlo Kowalczyk-Shima"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="4" type="Label" parent="CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_4xyj8")
+theme_override_font_sizes/font_size = 45
+text = "
+Twórcy"
+horizontal_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="5" type="Label" parent="CanvasLayer"]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("1_4xyj8")
+theme_override_font_sizes/font_size = 54
+text = "Dziękujemy za grę!"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+metadata/_edit_use_anchors_ = true
+
+[node name="11" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_t8iru")
+}
+
+[node name="22" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_nuvmv")
+}
+
+[node name="33" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_34avr")
+}
+
+[node name="44" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_ny5lx")
+}
+
+[node name="55" type="AnimationPlayer" parent="CanvasLayer"]
+libraries = {
+"": SubResource("AnimationLibrary_h8fpb")
+}
+
+[node name="Timer2" type="Timer" parent="CanvasLayer"]
+wait_time = 3.0
+one_shot = true
+script = ExtResource("3_mgorl")
+
+[connection signal="timeout" from="CanvasLayer/Timer2" to="CanvasLayer/Timer2" method="_on_timeout"]

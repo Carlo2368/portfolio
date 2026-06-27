@@ -1,0 +1,300 @@
+[gd_scene load_steps=20 format=3 uid="uid://6c6kewqbkigy"]
+
+[ext_resource type="PackedScene" uid="uid://dedc4s5gs6k8v" path="res://Tiles/TileMap.tscn" id="1_25n6f"]
+[ext_resource type="Script" path="res://PathSpawner.gd" id="2_3vi2l"]
+[ext_resource type="Script" path="res://timer.gd" id="3_12maw"]
+[ext_resource type="PackedScene" uid="uid://ddoeholnt2lip" path="res://ui.tscn" id="4_4jwic"]
+[ext_resource type="Script" path="res://fileTD.gd" id="5_i2q0j"]
+[ext_resource type="Texture2D" uid="uid://cfddoo7g262ex" path="res://Grafika Bartka/przycisk_play.png" id="5_xeihq"]
+[ext_resource type="Texture2D" uid="uid://4640nectwt45" path="res://Assets/New Piskel(3).png" id="6_iv4g3"]
+[ext_resource type="FontFile" uid="uid://c03rfpqrnw0xq" path="res://Assets/Fonts/PixeloidMono.ttf" id="7_bknlr"]
+[ext_resource type="AudioStream" uid="uid://dxq1wrs5wv6b3" path="res://muzykaisfx/td_utrata_zycia.mp3" id="9_s1syw"]
+
+[sub_resource type="GDScript" id="GDScript_tiaqs"]
+script/source = "extends Node2D
+
+var lasthp = 10
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+func _ready() -> void:
+	if !MessageBus.soundfirsttime:
+		audio_stream_player_2d.play()
+
+func _process(delta):
+	if lasthp != Game.Health:
+		MessageBus.soundfirsttime = false
+	if Game.Gold >= 100:
+		MessageBus.UnlockedLevels.append(\"U8\")
+		MessageBus.soundfirsttime = true
+		get_tree().change_scene_to_file(\"res://Scenes/Desktop.tscn\")
+	if Game.Health <= 0:
+		Game.Health = 10
+		Game.Gold = 75
+		get_tree().reload_current_scene()
+"
+
+[sub_resource type="GDScript" id="GDScript_bahdm"]
+script/source = "extends Node2D
+
+
+var Towers = []
+
+
+func _process(delta):
+	Towers = []
+	for i in get_child_count():
+		Towers.append(get_child(i))
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_snnqy"]
+radius = 17.0294
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy8pg"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(0, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xydq4"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(36, 0, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybpda"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(0, 36, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5j6k"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(36, 36, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yim1g"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(0, 72, 36, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cl76d"]
+atlas = ExtResource("6_iv4g3")
+region = Rect2(36, 72, 36, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l5r8j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy8pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xydq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ybpda")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5j6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yim1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cl76d")
+}],
+"loop": true,
+"name": &"File",
+"speed": 5.0
+}]
+
+[node name="Main" type="Node2D"]
+script = SubResource("GDScript_tiaqs")
+
+[node name="TileMap" parent="." instance=ExtResource("1_25n6f")]
+rendering_quadrant_size = 40
+layer_0/name = "Layer 0"
+layer_0/tile_data = PackedInt32Array(131072, 2, 0, 131073, 2, 0, 131074, 2, 0, 131075, 2, 0, 131076, 2, 0, 131077, 131074, 0, 196613, 2, 1, 262149, 2, 1, 327685, 65538, 1, 327686, 2, 0, 327687, 2, 0, 327688, 2, 0, 327689, 2, 0, 327690, 131074, 1, 262154, 2, 1, 196619, 2, 0, 196618, 65538, 0, 196620, 2, 0, 196621, 131074, 0, 262157, 2, 1, 327693, 65538, 1, 327694, 2, 0, 327695, 2, 0, 327696, 2, 0, 327683, 196610, 0, 262147, 196610, 0, 196611, 196610, 0, 196610, 196610, 0, 196609, 196610, 0, 196608, 196610, 0, 262144, 196610, 0, 327680, 196610, 0, 327681, 196610, 0, 262145, 196610, 0, 262146, 196610, 0, 327682, 196610, 0, 196612, 196610, 0, 262148, 196610, 0, 327684, 196610, 0, 327692, 196610, 0, 262156, 196610, 0, 262155, 196610, 0, 327691, 196610, 0, 131079, 196610, 0, 131078, 196610, 0, 196614, 196610, 0, 262150, 196610, 0, 262151, 196610, 0, 196615, 196610, 0, 196616, 196610, 0, 131080, 196610, 0, 131081, 196610, 0, 196617, 196610, 0, 262153, 196610, 0, 262152, 196610, 0, 131082, 196610, 0, 131083, 196610, 0, 131084, 196610, 0, 131085, 196610, 0, 131086, 196610, 0, 196622, 196610, 0, 262158, 196610, 0, 262159, 196610, 0, 196623, 196610, 0, 131087, 196610, 0, 131088, 196610, 0, 196624, 196610, 0, 262160, 196610, 0, 0, 196610, 0, 65536, 196610, 0, 1, 196610, 0, 65537, 196610, 0, 2, 196610, 0, 65538, 196610, 0, 3, 196610, 0, 65539, 196610, 0, 4, 196610, 0, 65540, 196610, 0, 5, 196610, 0, 65541, 196610, 0, 6, 196610, 0, 65542, 196610, 0, 7, 196610, 0, 65543, 196610, 0, 8, 196610, 0, 65544, 196610, 0, 9, 196610, 0, 65545, 196610, 0, 10, 196610, 0, 65546, 196610, 0, 11, 196610, 0, 65547, 196610, 0, 12, 196610, 0, 65548, 196610, 0, 13, 196610, 0, 65549, 196610, 0, 14, 196610, 0, 65550, 196610, 0, 15, 196610, 0, 65551, 196610, 0, 16, 196610, 0, 65552, 196610, 0, 393216, 196610, 0, 458752, 196610, 0, 524288, 196610, 0, 393217, 196610, 1, 458753, 196610, 0, 524289, 196610, 0, 393218, 196610, 1, 458754, 196610, 0, 524290, 196610, 0, 393219, 196610, 0, 458755, 196610, 0, 524291, 196610, 0, 393220, 196610, 0, 458756, 196610, 0, 524292, 196610, 0, 393221, 196610, 0, 458757, 196610, 0, 524293, 196610, 0, 393222, 196610, 0, 458758, 196610, 0, 524294, 196610, 0, 393223, 196610, 0, 458759, 196610, 0, 524295, 196610, 0, 393224, 196610, 0, 458760, 196610, 0, 524296, 196610, 0, 393225, 196610, 0, 458761, 196610, 0, 524297, 196610, 0, 393226, 196610, 0, 458762, 196610, 0, 524298, 196610, 0, 393227, 196610, 0, 458763, 196610, 0, 524299, 196610, 0, 393228, 196610, 0, 458764, 196610, 0, 524300, 196610, 0, 393229, 196610, 0, 458765, 196610, 0, 524301, 196610, 0, 393230, 196610, 0, 458766, 196610, 0, 524302, 196610, 0, 393231, 196610, 0, 458767, 196610, 0, 524303, 196610, 0, 393232, 196610, 0, 458768, 196610, 0, 524304, 196610, 0)
+layer_1/name = "Layer 1"
+
+[node name="PathSpawner" type="Node2D" parent="."]
+script = ExtResource("2_3vi2l")
+
+[node name="Timer" type="Timer" parent="PathSpawner"]
+wait_time = 5.0
+script = ExtResource("3_12maw")
+
+[node name="Towers" type="Node2D" parent="."]
+script = SubResource("GDScript_bahdm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(320, 180)
+
+[node name="Label2" type="Label" parent="."]
+z_index = 10
+offset_left = 20.0
+offset_top = 26.0
+offset_right = 660.0
+offset_bottom = 123.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "Zostałeś zaatakowany przez antywirusa! Szybko,
+przygotuj się na atak. Aby wygrać, musisz zebrać
+100 sztabek złota i nie przegrać. Do obrony masz
+2 typy wieżyczek.
+Powodzenia."
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Label2"]
+z_index = 10
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 638.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "Zostałeś zaatakowany przez antywirusa! Szybko,
+przygotuj się na atak. Aby wygrać, musisz zebrać
+100 sztabek złota i nie przegrać. Do obrony masz
+2 typy wieżyczek.
+Powodzenia."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UI" parent="." instance=ExtResource("4_4jwic")]
+
+[node name="Button" type="Button" parent="UI"]
+offset_left = 444.0
+offset_top = 164.0
+offset_right = 516.0
+offset_bottom = 236.0
+icon = ExtResource("5_xeihq")
+flat = true
+
+[node name="File" type="Area2D" parent="." node_paths=PackedStringArray("label")]
+position = Vector2(60, 260)
+script = ExtResource("5_i2q0j")
+label = NodePath("../Label2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="File"]
+shape = SubResource("CircleShape2D_snnqy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="File"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_l5r8j")
+animation = &"File"
+autoplay = "File"
+
+[node name="File2" type="Area2D" parent="." node_paths=PackedStringArray("label")]
+position = Vector2(100, 260)
+script = ExtResource("5_i2q0j")
+label = NodePath("../Label3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="File2"]
+shape = SubResource("CircleShape2D_snnqy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="File2"]
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_l5r8j")
+animation = &"File"
+autoplay = "File"
+
+[node name="Label3" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_top = 27.0
+offset_right = 641.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "Po wydostaniu się, pamiętaj, by wypełnić 
+swoje główne zadanie - wykraść dane z 
+komputera. ( zajrzyj do terminala i wykradnij dane )"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Label3"]
+z_index = 10
+layout_mode = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 638.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "Po wydostaniu się, pamiętaj, by wypełnić 
+swoje główne zadanie - wykraść dane z 
+komputera. ( zajrzyj do terminala i wykradnij dane )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="."]
+z_index = 10
+offset_left = -46.0
+offset_top = 225.0
+offset_right = 595.0
+offset_bottom = 297.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 9
+text = "W plikach po lewej stronie masz instrukcję.
+Ułatwi ci zadanie, więc
+przejrzyj ją koniecznie."
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Label4"]
+z_index = 10
+layout_mode = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 639.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 9
+text = "W plikach po lewej stronie masz instrukcję.
+Ułatwi ci zadanie, więc
+przejrzyj ją koniecznie."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="."]
+z_index = 10
+offset_left = -176.0
+offset_top = 227.0
+offset_right = 465.0
+offset_bottom = 299.0
+theme_override_colors/font_color = Color(0.00184107, 0.00184107, 0.00184107, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "<--"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="Label5"]
+z_index = 10
+layout_mode = 0
+offset_left = -1.0
+offset_right = 639.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("7_bknlr")
+theme_override_font_sizes/font_size = 18
+text = "<--"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_s1syw")
+bus = &"SFX"
+
+[connection signal="timeout" from="PathSpawner/Timer" to="PathSpawner" method="_on_timer_timeout"]
+[connection signal="timeout" from="PathSpawner/Timer" to="PathSpawner/Timer" method="_on_timeout"]
+[connection signal="pressed" from="UI/Button" to="PathSpawner" method="_on_button_pressed"]
+[connection signal="mouse_entered" from="File" to="File" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="File" to="File" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="File2" to="File2" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="File2" to="File2" method="_on_mouse_exited"]
